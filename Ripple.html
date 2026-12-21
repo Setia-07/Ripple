@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple</title>
+<link rel="stylesheet" href="Ripple.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav aria-label="Main">
+    <strong>Ripple</strong>
+    <a href="#route">Best route</a>
+    <a href="#flood">Flood depth</a>
+    <a href="#chain">What fails</a>
+    <a href="#features">Features</a>
+  </nav>
+
+  <header class="hero">
+    <h1>One flooded street never stays one street.</h1>
+    <p>Pick the rain, a start and an end. Ripple finds the best dry route.</p>
+    <a class="btn" href="#scenario">Set the scenario</a>
+  </header>
+
+  <!-- 1. The scenario: every radio button here changes the whole page -->
+  <section id="scenario">
+    <h2>Set the scenario</h2>
+    <div class="panel">
+
+      <fieldset class="pills">
+        <legend>Rainfall in 24 hours</legend>
+        <input class="sr" type="radio" name="rain" id="r1" checked><label for="r1">Light, 20 mm</label>
+        <input class="sr" type="radio" name="rain" id="r2"><label for="r2">Heavy, 80 mm</label>
+        <input class="sr" type="radio" name="rain" id="r3"><label for="r3">Extreme, 150 mm</label>
+      </fieldset>
+
+      <div class="pickers">
+        <div>
+          <h3>Start</h3>
+          <fieldset class="pills">
+            <legend>Row</legend>
+            <input class="sr" type="radio" name="start-row" id="fr0"><label for="fr0">A</label>
+            <input class="sr" type="radio" name="start-row" id="fr1"><label for="fr1">B</label>
+            <input class="sr" type="radio" name="start-row" id="fr2" checked><label for="fr2">C</label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Column</legend>
+            <input class="sr" type="radio" name="start-col" id="fc0" checked><label for="fc0">P</label>
+            <input class="sr" type="radio" name="start-col" id="fc1"><label for="fc1">Q</label>
+            <input class="sr" type="radio" name="start-col" id="fc2"><label for="fc2">R</label>
+          </fieldset>
+        </div>
+        <div>
+          <h3>End</h3>
+          <fieldset class="pills">
+            <legend>Row</legend>
+            <input class="sr" type="radio" name="end-row" id="tr0" checked><label for="tr0">A</label>
+            <input class="sr" type="radio" name="end-row" id="tr1"><label for="tr1">B</label>
+            <input class="sr" type="radio" name="end-row" id="tr2"><label for="tr2">C</label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Column</legend>
+            <input class="sr" type="radio" name="end-col" id="tc0"><label for="tc0">P</label>
+            <input class="sr" type="radio" name="end-col" id="tc1"><label for="tc1">Q</label>
+            <input class="sr" type="radio" name="end-col" id="tc2" checked><label for="tc2">R</label>
+          </fieldset>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. The 3x3 street grid and the best route -->
+  <section id="route">
+    <h2>Best route</h2>
+    <div class="panel">
+      <div class="mapwrap">
+        <span></span>
+        <div class="axis-top"><b>P</b><b>Q</b><b>R</b></div>
+        <div class="axis-left"><b>A</b><b>B</b><b>C</b></div>
+
+        <div class="map">
+          <div class="flood"></div>
+
+          <div class="road road-h y0"></div>
+          <div class="road road-h y1"></div>
+          <div class="road road-h y2"></div>
+          <div class="road road-v x0"></div>
+          <div class="road road-v x1"></div>
+          <div class="road road-v x2"></div>
+
+          <div class="route route-h"></div>
+          <div class="route route-v"></div>
+
+          <div class="dots">
+            <div class="dot">AP</div><div class="dot">AQ</div><div class="dot">AR</div>
+            <div class="dot">BP</div><div class="dot">BQ</div><div class="dot">BR</div>
+            <div class="dot">CP</div><div class="dot">CQ</div><div class="dot">CR</div>
+          </div>
+
+          <div class="marker"></div>
+          <div class="marker end"></div>
+        </div>
+      </div>
+
+      <p class="legend">
+        <span class="key start"></span>Start
+        <span class="key end"></span>End
+        <span class="key line"></span>Best route
+        <span class="key water"></span>Flooded area
+      </p>
+      <p class="result good" aria-live="polite"></p>
+      <p class="result bad" aria-live="polite">No dry route. Flooded roads cut off the way.</p>
+    </div>
+  </section>
+
+  <!-- 3. Water depth at the start point -->
+  <section id="flood">
+    <h2>How deep is the water at the start?</h2>
+    <div class="panel out">
+      <div class="gauge" role="img" aria-label="Water depth gauge">
+        <div class="water"></div>
+        <div class="tick t1">ankle</div>
+        <div class="tick t2">knee</div>
+        <div class="tick t3">waist</div>
+      </div>
+      <div class="say" aria-live="polite">
+        <p class="a1">Light rain. Drains keep up.</p>
+        <p class="a2">Heavy rain. Drains fill within hours.</p>
+        <p class="a3">Extreme rain. Drains are overwhelmed.</p>
+        <p class="b1">Your start point is high ground.</p>
+        <p class="b2">Your start point is mid-level ground.</p>
+        <p class="b3">Your start point is low ground and floods first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Which services fail at that depth -->
+  <section id="chain">
+    <h2>What fails next?</h2>
+    <div class="panel">
+      <ol class="services">
+        <li class="n n1">Power substation</li>
+        <li class="n n2">Drainage pumps</li>
+        <li class="n n3">Traffic signals</li>
+        <li class="n n4">Hospital access</li>
+      </ol>
+      <div class="cap" aria-live="polite">
+        <p class="cap0">No service fails at this water depth.</p>
+        <p class="cap1">The substation shuts down and mains power is lost.</p>
+        <p class="cap2">The substation and the pumps fail, so the water rises faster.</p>
+        <p class="cap3">Power, pumps and signals fail and the hospital is cut off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <ul class="feat">
+      <li>3x3 street grid with your own start and end</li>
+      <li>Best dry route, or a warning if there is none</li>
+      <li>Water depth at your start point</li>
+      <li>Outage chain-reaction view</li>
+      <li>Works on any phone, light or dark</li>
+    </ul>
+  </section>
+
+  <footer>Student project-RIPPLE</footer>
+  
+</div>
+</body>
+</html>
